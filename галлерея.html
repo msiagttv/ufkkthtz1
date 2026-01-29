@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГАЛЛЕРЕЯ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f0f0f;
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #9d50bb, #6e48aa, #00ff9d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff9d, transparent);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #aaa;
+            max-width: 700px;
+            margin: 25px auto 0;
+            line-height: 1.8;
+        }
+        
+        .neon-text {
+            color: #00ff9d;
+            text-shadow: 0 0 5px #00ff9d, 0 0 10px rgba(0, 255, 157, 0.3);
+        }
+        
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+            margin-bottom: 100px;
+        }
+        
+        .image-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .image-placeholder {
+            flex: 0 1 auto;
+            background-color: #111;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid #222;
+            cursor: pointer;
+            position: relative;
+            min-width: 300px;
+        }
+        
+        .image-placeholder.large {
+            width: 650px;
+            height: 450px;
+        }
+        
+        .image-placeholder.medium {
+            width: 500px;
+            height: 350px;
+        }
+        
+        .image-placeholder.small {
+            width: 400px;
+            height: 280px;
+        }
+        
+        .image-placeholder:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 255, 157, 0.1);
+            border-color: #00ff9d;
+        }
+        
+        .image-placeholder::before {
+            content: "\f03e";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 400;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: #222;
+            z-index: 1;
+        }
+        
+        .image-placeholder::after {
+            content: "Добавить изображение";
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 1rem;
+            color: #777;
+            z-index: 2;
+        }
+        
+        .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background-color: rgba(17, 17, 17, 0.9);
+            font-size: 1.1rem;
+            color: #ddd;
+            text-align: center;
+            z-index: 3;
+            border-top: 1px solid #222;
+        }
+        
+        .caption:hover {
+            color: #00ff9d;
+            border-top-color: #00ff9d;
+        }
+        
+        .neon-border {
+            position: relative;
+        }
+        
+        .neon-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ff9d, #6e48aa, #00ff9d);
+            border-radius: 18px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .neon-border:hover::before {
+            opacity: 1;
+            animation: neon-glow 2s linear infinite;
+        }
+        
+        @keyframes neon-glow {
+            0% {
+                filter: blur(5px) brightness(1);
+            }
+            50% {
+                filter: blur(5px) brightness(1.3);
+            }
+            100% {
+                filter: blur(5px) brightness(1);
+            }
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #333, #00ff9d, #333, transparent);
+            margin: 40px auto;
+            width: 80%;
+            max-width: 1000px;
+        }
+        
+        .footer-section {
+            padding: 60px 20px;
+            margin-top: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .footer-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #00ff9d, transparent);
+        }
+        
+        .short-text-container {
+            max-width: 900px;
+            margin: 0 auto 40px;
+            padding: 30px;
+            background-color: rgba(17, 17, 17, 0.7);
+            border-radius: 12px;
+            border-left: 3px solid #00ff9d;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .short-text {
+            font-size: 1.5rem;
+            color: #ccc;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+        
+        .neon-highlight {
+            color: #00ff9d;
+            font-weight: 400;
+        }
+        
+        .footer-info {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+        }
+        
+        .footer-neon {
+            color: #00ff9d;
+            text-shadow: 0 0 5px rgba(0, 255, 157, 0.5);
+        }
+        
+        .instructions {
+            max-width: 800px;
+            margin: 60px auto 40px;
+            padding: 25px;
+            background-color: rgba(20, 20, 20, 0.8);
+            border-radius: 10px;
+            border: 1px solid #222;
+        }
+        
+        .instructions h3 {
+            color: #00ff9d;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            text-align: center;
+        }
+        
+        .instructions p {
+            color: #aaa;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        @media (max-width: 1200px) {
+            .image-placeholder.large {
+                width: 550px;
+                height: 380px;
+            }
+            
+            .image-placeholder.medium {
+                width: 450px;
+                height: 320px;
+            }
+            
+            .image-placeholder.small {
+                width: 350px;
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .image-row {
+                gap: 30px;
+            }
+            
+            .image-placeholder.large,
+            .image-placeholder.medium,
+            .image-placeholder.small {
+                width: 100%;
+                max-width: 500px;
+                height: 300px;
+            }
+            
+            .short-text {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* Дополнительные элементы для длинной страницы */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin: 70px 0 40px;
+            color: #ddd;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff9d, transparent);
+        }
+        
+        .additional-content {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: rgba(20, 20, 20, 0.6);
+            border-radius: 12px;
+            border: 1px solid #252525;
+        }
+        
+        .additional-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #bbb;
+            line-height: 1.8;
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(17, 17, 17, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ff9d;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border: 1px solid #333;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        
+        .scroll-indicator:hover {
+            background-color: rgba(0, 255, 157, 0.1);
+            border-color: #00ff9d;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Эпатажные инсталляции и арт-объекты</h1>
+            <p class="subtitle">Многие считают <span class="neon-text">эпатаж</span> неотъемлемой составляющей современного искусства. Но для чего художники эпатируют публику? Это банальная провокация ради PR или замысловатый способ привлечь внимание зрителя к какой-то социальной проблеме, <span class="neon-text">пригласить к важной дискуссии?</span> Сложно ответить однозначно, поэтому мы собрали для вас самые известные эпатажные инсталляции и арт-объекты, которые весьма неоднозначны по своему замыслу, а порой спорны и с эстетической точки зрения. Эти произведения вызвали бурную реакцию общественности, причем не только в соцсетях - авторы некоторых произведений физически пострадали из-за своих экспериментов. Каковы же были мотивы художников, <span class="neon-text">создающих эти эпатажные инсталляции?...</span>
+            </p>
+        </header>
+        
+        <main>
+            <div class="instructions">
+                <h3>О сайте</h3>
+                <p>Сайт был разработан в целях ознакомления с современным арт искуством. Нажимайте на картинки чтобы узнать <span class="neon-text">о них</span> и оних больше.</p>
+            </div>
+            
+            <h2 class="section-title">Галерея изображений</h2>
+            
+            <div class="gallery">
+                <!-- Первый ряд -->
+                <div class="image-row">
+                    <div class="image-placeholder large neon-border">
+                        <img src="глина.jpg" alt="">
+                        <div class="caption">Один из самых резонансных современных арт-объектов - это, пожалуй, "Большая глина № 4", созданная швейцарским художником Урсом Фишером. В 2015 году эта 13-метровая алюминиевая скульптура, изображающая размятые куски глины, небрежно сложенные друг на друга, была выставлена в Нью-Йорке, в 2017 году четыре месяца красовалась на площади Синьории во Флоренции, а в 2021 году добралась до Москвы и была установлена напротив здания ГЭС-2 в честь открытия там дома культуры.
+                            
+                            
+                            
+                            Xудожник считает, что любое произведение искусства, безусловно, несет в себе некий посыл, а вот как будет воспринят этот посыл конкретным человеком, зависит лишь от этого человека. Глядя на один и тот же предмет, кто-то увидит цветок, а кто-то лишь кучу мусора.</div>
+                    </div>
+                </div>
+                
+                <!-- Второй ряд -->
+                <div class="image-row">
+                    <div class="image-placeholder large neon-border">
+                        <img src="книги.jpg" alt="">
+                        <div class="caption">"Книжный Парфенон" аргентинской художницы Марты Минухин еще называют "Храмом свободы слова". По своей форме эта временная инсталляция, созданная в рамках выставки Documenta 14, представляла собой копию известного афинского храма, но материал был выбран весьма специфический. На металлическом каркасе были закреплены 100 000 книг, которые когда-либо входили в списки запрещенных в разных странах мира. Чтобы защитить издания от непогоды, сверху конструкция была обтянута полиэтиленовой пленкой. Это также давало возможность зрителям видеть обложки книг. После демонтажа инсталляции книги могли взять все желающие.
+
+                            Символичен и сам выбор места, где был расположен "Книжный Парфенон", именно на этой площади в 1930-х годах фашистами были сожжены тысячи книг, запрещенных тогда в Германии.</div>
+                    </div>
+                    <div class="image-row">
+                        <div class="image-placeholder large neon-border">
+                        <img src="президенты.jpg" alt="">
+                        <div class="caption">Аллюзия - один из популярных приемов эпатировать публику. Именно им воспользовался британский художник Джо Раш, когда создавал свою инсталляцию Mount Recyclemore. Ее прообразом стала гора Рашмор, известная тем, что на одном из ее склонов высечены портреты четырех президентов США. Только в инсталляции Раша семь героев, а не четыре, и они из разных стран. Это лидеры государств-членов "Большой семерки": Ангела Меркель, Эммануэль Макрон и другие. А сделаны их скульптуры из электронных отходов - частей компьютеров, принтеров, смартфонов и других гаджетов, выбрасываемых на помойку.
+
+                            Примечательно, что Mount Recyclemore была сделана накануне саммита G7, на котором в том числе обсуждались проблемы экологии. Таким образом, художник хотел привлечь внимание политиков к проблеме утилизации огромного количества электронного лома, где содержится не только большое количество ценных ресурсов, но и токсичные вещества.</div>
+                    </div>
+                </div>
+                
+                <!-- Третий ряд -->
+                <div class="image-row">
+                    <div class="image-placeholder large neon-border">
+                        <img src="ребенок.jpg" alt="">
+                        <div class="caption">"Для меня "Planet" является парадоксом: тяжелая, но кажется невесомой; гигантская, но кажется очень уязвимой. Это одновременно отражение нас самих и мира, в котором мы живем", - говорит автор инсталляции британец Марк Куинн. Прообразом для арт-объекта стал семимесячный сын художника. Куинн показал ребенка во всей простоте и естественности, используя при этом технику "гигантизма": длина "Planet" - 10 метров, а вес - 7 тонн. Установлена скульптура на двух подпорках, которые не видны на первый взгляд, поэтому кажется, что ребенок парит в воздухе.</div>
+                    </div>
+                    <div class="image-row">
+                        <div class="image-placeholder large neon-border">
+                        <img src="свитер.jpg" alt="">
+                        <div class="caption">Современное искусство, несмотря на свою эпатажность, начинает проникать даже в такие консервативные организации как Католическая церковь. Например, настоятель австрийского собора Святого Стефана заказал скульптору-экспериментатору Эрвину Вурму серию арт-объектов, чтобы украсить собор во время Великого поста. Сделал он это даже несмотря на то, что, по мнению критиков, работы Вурма отличает довольно специфический юмор, а порой и порнографичность. Впрочем, для собора Святого Стефана скульптор создал не самые экстравагантные свои арт-объекты.
+
+                            Самым известным из них является гигантский сиреневый свитер, площадь которого примерно 80 квадратных метров. Он был использован в качестве вуали, скрывающей от глаз прихожан изображение Христа во время поста. Врум объяснил, что таким образом хотел призвать людей с большей теплотой относиться друг к другу.</div>
+                    </div>
+                </div>
+                
+                <!-- Четвертый ряд -->
+                <div class="image-row">
+                    <div class="image-placeholder large neon-border">
+                        <img src="толчек.jpg" alt="">
+                        <div class="caption">Эта инсталляция периметром 100 метров и высотой 5 метров была создана китайским художником Шу Юном специально для фестиваля керамики и фарфора, проходящего в Фошане. Город знаменит своими фабриками по производству фарфоровых изделий. Кроме унитазов в качестве материала для инсталляции были использованы раковины, биде и писсуары. "Фонтан" действующий, то есть к каждому керамическому изделию подведена вода. На монтаж инсталляции ушло два месяца.
+
+                            Местные жители далеко не в восторге от такого "культурного объекта". А вот экологи - напротив. Дело в том, что при монтаже использовались только бракованные изделия местных фабрик и сантехника, бывшая в употреблении и пришедшая в негодность. Поэтому экоактивисты считают, что Шу Юн придумал отличный способ утилизации унитазов и раковин, вместо банального захоронения их на свалках.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <h2 class="section-title">КОНЕЦ
+            </h2>
+            
+            
+            <div class="additional-content">
+                Многие считают эпатаж неотъемлемой частью современного искусства. Но почему художники выбирают именно этот приём? Часто это не просто провокация ради хайпа или пиара. Эпатаж может быть сложным инструментом для привлечения внимания к важным социальным, политическим или культурным проблемам. Такой подход заставляет зрителя задуматься, вступить в дискуссию, переосмыслить привычные взгляды. Однако иногда грани между осмысленным вызовом и банальной провокацией очень тонки.
+
+История современного искусства полна примеров эпатажных инсталляций и арт-объектов, которые вызывали не только общественную бурю в соцсетях, но и реальные конфликты. Авторы некоторых произведений сталкивались с критикой, остракизмом, а порой даже физическим насилием. Эти случаи показывают, насколько сильно искусство может влиять на общество и как неоднозначно воспринимается эпатаж.
+
+В заключение, эпатаж в искусстве — это не просто способ привлечь внимание. Это может быть осознанный и глубокий метод передачи идей, борьбы с общественными стереотипами и провокации, призывающей к размышлению и диалогу. Понимание мотивов художников помогает нам лучше оценить их творчество, воспринимать его не поверхностно, а с вниманием к тому, что стоит за внешним шоком.
+            <section class="footer-section">
+                <div class="short-text-container">
+                    <p class="short-text" id="short-text"><span class="footer-neon">Эпатаж в искусстве</span>— это не просто провокация для привлечения внимания, а способ вызвать дискуссию, обратить внимание на важные социальные темы и переосмыслить привычные взгляды. Такие произведения часто вызывают неоднозначную реакцию, вплоть до конфронтации. Понимание мотивов художников помогает глубже оценить их творчество и увидеть за шоком смысловую нагрузку.</p>
+                </div>
+                <span class="neon-highlight">
+                <div class="footer-info">
+                    <p>КЭИ ИСдо-48| <span class="footer-neon">Тарасаов Станислав</span> | 24.12.25| С новым годом!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <div class="scroll-indicator" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Обработчики для подписей изображений
+        const captions = document.querySelectorAll('.caption');
+        const originalCaptions = [];
+        
+        captions.forEach((caption, index) => {
+            // Сохраняем оригинальный текст
+            originalCaptions[index] = caption.textContent;
+            
+            // Добавляем обработчик клика
+            caption.addEventListener('click', function() {
+                const newText = "Нажмите сюда, чтобы узнать больше.";
+                
+                if (this.textContent === originalCaptions[index]) {
+                    this.textContent = newText;
+                    this.style.color = "#00ff9d";
+                } else {
+                    this.textContent = originalCaptions[index];
+                    this.style.color = "";
+                }
+            });
+        });
+        
+        // Изменяем краткое предложение по клику
+        const shortText = document.getElementById('short-text');
+        const originalText = shortText.innerHTML;
+        const alternativeText = 'Альтернативное краткое предложение для нижней части сайта. <span class="neon-highlight">Неоновые акценты</span> добавляют современности минималистичному темному дизайну, создавая баланс между простотой и визуальной привлекательностью.';
+        
+        shortText.addEventListener('click', function() {
+            if (this.innerHTML === originalText) {
+                this.innerHTML = alternativeText;
+            } else {
+                this.innerHTML = originalText;
+            }
+        });
+        
+        // Кнопка прокрутки наверх
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.style.display = 'flex';
+            } else {
+                scrollTopBtn.style.display = 'none';
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Эффект при наведении на изображения (добавляем неоновое свечение)
+        const imagePlaceholders = document.querySelectorAll('.image-placeholder');
+        
+        imagePlaceholders.forEach(placeholder => {
+            // Случайная задержка для анимации
+            const delay = Math.random() * 0.5;
+            placeholder.style.transitionDelay = `${delay}s`;
+            
+            // Добавляем эффект неонового свечения при наведении
+            placeholder.addEventListener('mouseenter', function() {
+                if (!this.classList.contains('neon-border')) {
+                    this.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.7), 0 0 15px rgba(0, 255, 157, 0.2)';
+                }
+            });
+            
+            placeholder.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('neon-border')) {
+                    this.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.5)';
+                }
+            });
+        });
+        
+        // Адаптация под мобильные устройства
+        function adjustForMobile() {
+            const placeholders = document.querySelectorAll('.image-placeholder');
+            
+            if (window.innerWidth <= 768) {
+                placeholders.forEach(placeholder => {
+                    placeholder.style.width = '100%';
+                    placeholder.style.maxWidth = '500px';
+                    placeholder.style.height = '300px';
+                });
+            } else if (window.innerWidth <= 1200) {
+                // Для средних экранов
+                document.querySelectorAll('.image-placeholder.large').forEach(el => {
+                    el.style.width = '550px';
+                    el.style.height = '380px';
+                });
+                
+                document.querySelectorAll('.image-placeholder.medium').forEach(el => {
+                    el.style.width = '450px';
+                    el.style.height = '320px';
+                });
+                
+                document.querySelectorAll('.image-placeholder.small').forEach(el => {
+                    el.style.width = '350px';
+                    el.style.height = '250px';
+                });
+            } else {
+                // Для больших экранов
+                document.querySelectorAll('.image-placeholder.large').forEach(el => {
+                    el.style.width = '650px';
+                    el.style.height = '450px';
+                });
+                
+                document.querySelectorAll('.image-placeholder.medium').forEach(el => {
+                    el.style.width = '500px';
+                    el.style.height = '350px';
+                });
+                
+                document.querySelectorAll('.image-placeholder.small').forEach(el => {
+                    el.style.width = '400px';
+                    el.style.height = '280px';
+                });
+            }
+        }
+        
+        // Вызываем функцию при загрузке и изменении размера окна
+        window.addEventListener('load', adjustForMobile);
+        window.addEventListener('resize', adjustForMobile);
+        
+        // Инициализация при загрузке
+        window.addEventListener('load', function() {
+            // Скрываем кнопку прокрутки наверх при загрузке
+            scrollTopBtn.style.display = 'none';
+            
+            // Плавное появление элементов
+            setTimeout(() => {
+                document.body.style.opacity = 1;
+            }, 100);
+        });
+        
+        // Начальная прозрачность для плавного появления
+        document.body.style.opacity = 0;
+        document.body.style.transition = 'opacity 0.5s ease';
+    </script>
+</body>
+</html>
